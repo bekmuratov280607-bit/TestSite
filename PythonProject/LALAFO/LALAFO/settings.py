@@ -1,0 +1,6 @@
+# settings.py
+INSTALLED_APPS = [
+    # ...
+    'your_app',
+    # ...
+]

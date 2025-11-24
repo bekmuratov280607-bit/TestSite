@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.product_name }}</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <style>
+        .product-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <!-- Название товара -->
+    <h1 class="text-center mb-4">{{ product.product_name }}</h1>
+
+    <div class="row g-4">
+
+        <!-- Фото -->
+        <div class="col-md-6">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="product-image shadow">
+            {% else %}
+                <img src="https://via.placeholder.com/600x380?text=No+Image" class="product-image shadow">
+            {% endif %}
+        </div>
+
+        <!-- Информация -->
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+
+                <h3 class="text-success">
+                    💰 {{ product.price }} сом
+                </h3>
+
+                <p class="text-secondary small">
+                    📅 Дата размещения: {{ product.created }}
+                </p>
+
+                <hr>
+
+                <h5>Описание</h5>
+                <p>{{ product.description }}</p>
+
+                <hr>
+
+                <!-- Кнопки -->
+                <div class="d-flex gap-2 mt-3">
+                    <a href="/" class="btn btn-outline-secondary">
+                        ⬅ Все товары
+                    </a>
+
+                    <a href="{% url 'product_update' product.pk %}" class="btn btn-warning">
+                        ✏ Редактировать
+                    </a>
+
+                    <a href="{% url 'product_delete' product.pk %}" class="btn btn-danger">
+                        ❌ Удалить
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<form method="post">
+   <h1>А вы точно хотите удалить этот товар? </h1>
+
+    {% csrf_token %}
+
+    <button TYPE="sumbit">ДА</buttonTYPE>
+
+</form>
+    <button><a href="{% url 'product_list' %}">НЕТ</a></button>
+
+
+
+
+

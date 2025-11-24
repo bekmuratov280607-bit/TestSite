@@ -1,0 +1,17 @@
+<h1>Все товары</h1>
+
+{% for i in products %}
+
+<li>
+<p>Название: {{ i.product_name }}</p>
+<p>Стомимост: {{ i.price }} сом</p>
+<p>Создание:{{ i.created_date</p>
+</li>
+
+{% if i.image %}
+<img src="{{ i.image.url }}">
+{% else %}
+<p>No Image</p>
+{% endif %}
+
+{% endfor %}

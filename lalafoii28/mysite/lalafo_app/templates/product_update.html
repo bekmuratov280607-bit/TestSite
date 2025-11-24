@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Все товары</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <style>
+        /* Floating button style */
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            border-radius: 30px;
+            padding: 12px 22px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+    <h1 class="text-center mb-4">Все товары</h1>
+
+    <div class="row g-4">
+
+        {% for i in products %}
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+
+                {% if i.image %}
+                <img src="{{ i.image.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
+                {% else %}
+                <img src="https://via.placeholder.com/300x250?text=No+Image" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title"><a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></h5>
+                    <p class="card-text">💰 <b>{{ i.price }}</b> сом</p>
+                    <p class="text-secondary small">📅 {{ i.created }}</p>
+                    <p>{{ i.description|truncatewords:15 }}</p>
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="#" class="btn btn-primary">Подробнее</a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- ✅ Floating button -->
+<a href="{% url 'product_create' %}" class="btn btn-success btn-lg floating-btn">
+    ➕ Изменить объявление
+</a>
+
+</body>
+</html>
